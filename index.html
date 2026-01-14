@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SparkBot - Premium Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --dark: #1f2937;
+            --light: #f9fafb;
+            --gray: #6b7280;
+            --gray-light: #e5e7eb;
+            --radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background-color: white;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            min-height: 90vh;
+            position: relative;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            font-size: 24px;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .notification-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .notification-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 20px;
+            min-height: calc(90vh - 140px);
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Activation Page */
+        .activation-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 60vh;
+            padding: 20px;
+        }
+
+        .activation-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .activation-subtitle {
+            color: var(--gray);
+            margin-bottom: 30px;
+            text-align: center;
+            max-width: 80%;
+        }
+
+        .activation-input {
+            width: 100%;
+            max-width: 300px;
+            padding: 16px 20px;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--radius);
+            font-size: 16px;
+            margin-bottom: 20px;
+            transition: var(--transition);
+            text-align: center;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .activation-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .activate-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 16px 30px;
+            border-radius: var(--radius);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            max-width: 300px;
+            margin-bottom: 30px;
+        }
+
+        .activate-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .activation-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .activation-link-text {
+            color: var(--gray);
+            margin-bottom: 10px;
+        }
+
+        .activation-link-btn {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .activation-link-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .error-message {
+            color: var(--danger);
+            background: rgba(239, 68, 68, 0.1);
+            padding: 12px;
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .success-message {
+            color: var(--secondary);
+            background: rgba(16, 185, 129, 0.1);
+            padding: 12px;
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        /* User Info Page */
+        .user-card {
+            background: linear-gradient(135deg, #f6f7ff 0%, #f0f1ff 100%);
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: var(--shadow);
+            margin: 0 auto 20px;
+            display: block;
+        }
+
+        .user-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .user-username {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .user-id {
+            background: white;
+            padding: 10px 15px;
+            border-radius: var(--radius);
+            color: var(--gray);
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        /* Services Page */
+        .service-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--gray-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--primary);
+        }
+
+        .timer-display {
+            font-size: 48px;
+            font-weight: 700;
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-family: monospace;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .timer-btn {
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .timer-start {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .timer-stop {
+            background: var(--danger);
+            color: white;
+        }
+
+        .timer-reset {
+            background: var(--gray);
+            color: white;
+        }
+
+        .wheel-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--radius);
+            margin-bottom: 15px;
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .wheel-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .wheel-winner-count {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--radius);
+        }
+
+        .spin-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .winners-container {
+            margin-top: 20px;
+            min-height: 100px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .winner-card {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 15px 20px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            animation: winnerPulse 2s infinite;
+            box-shadow: var(--shadow);
+        }
+
+        @keyframes winnerPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .crypto-search {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .crypto-input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--radius);
+        }
+
+        .crypto-result {
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .crypto-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .crypto-price {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .crypto-change {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+
+        .crypto-change.positive {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--secondary);
+        }
+
+        .crypto-change.negative {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+
+        .crypto-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .crypto-stat {
+            background: white;
+            padding: 10px;
+            border-radius: var(--radius);
+        }
+
+        .crypto-stat-label {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        .crypto-stat-value {
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .qr-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .qr-input {
+            padding: 12px;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--radius);
+        }
+
+        .qr-result {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius);
+        }
+
+        .qr-placeholder {
+            color: var(--gray);
+        }
+
+        .calculator {
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 20px;
+        }
+
+        .calc-display {
+            background: white;
+            padding: 15px;
+            border-radius: var(--radius);
+            text-align: right;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            min-height: 60px;
+            word-break: break-all;
+        }
+
+        .calc-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .calc-btn {
+            padding: 15px;
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            background: white;
+        }
+
+        .calc-btn.operator {
+            background: var(--primary);
+            color: white;
+        }
+
+        .calc-btn.equal {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .password-result {
+            background: var(--light);
+            padding: 15px;
+            border-radius: var(--radius);
+            font-family: monospace;
+            font-size: 18px;
+            text-align: center;
+            margin-bottom: 15px;
+            word-break: break-all;
+            display: none;
+        }
+
+        .password-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .password-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .copy-empty-btn {
+            background: var(--dark);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .copy-empty-btn:hover {
+            background: #374151;
+        }
+
+        .translation-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .translation-input {
+            padding: 12px;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--radius);
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .translation-result {
+            background: var(--light);
+            padding: 15px;
+            border-radius: var(--radius);
+            min-height: 100px;
+            display: none;
+        }
+
+        /* Navigation */
+        .navigation {
+            display: flex;
+            background: white;
+            border-top: 1px solid var(--gray-light);
+            position: sticky;
+            bottom: 0;
+        }
+
+        .nav-btn {
+            flex: 1;
+            padding: 18px 0;
+            border: none;
+            background: transparent;
+            color: var(--gray);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-btn.active {
+            color: var(--primary);
+            border-top: 3px solid var(--primary);
+        }
+
+        .nav-btn i {
+            font-size: 20px;
+        }
+
+        /* Notification Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            display: none;
+        }
+
+        .modal {
+            background: white;
+            border-radius: var(--radius);
+            width: 90%;
+            max-width: 500px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 30px;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        .notification-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .notification-item {
+            background: var(--light);
+            padding: 15px;
+            border-radius: var(--radius);
+            border-left: 4px solid var(--primary);
+        }
+
+        .notification-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .notification-date {
+            font-size: 12px;
+            color: var(--gray);
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            z-index: 1000;
+        }
+
+        .admin-toggle {
+            background: var(--danger);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .admin-modal {
+            background: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-top: 10px;
+            display: none;
+        }
+
+        .admin-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--gray-light);
+            border-radius: var(--radius);
+            margin-bottom: 15px;
+        }
+
+        .admin-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .admin-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .generated-code {
+            background: var(--light);
+            padding: 12px;
+            border-radius: var(--radius);
+            text-align: center;
+            font-weight: 600;
+            margin-top: 15px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="app-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <div class="logo-icon">⚡</div>
+                <div class="logo-text">SparkBot</div>
+            </div>
+            <button class="notification-btn" id="notification-btn">
+                <i class="fas fa-bell"></i>
+            </button>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Activation Page -->
+            <div class="page active" id="activation-page">
+                <div class="activation-container">
+                    <div class="activation-title">Activate Your Account</div>
+                    <div class="activation-subtitle">Enter your activation code to access premium features</div>
+                    
+                    <div class="error-message" id="activation-error">Invalid activation code. Please try again.</div>
+                    <div class="success-message" id="activation-success">Activation successful! Redirecting...</div>
+                    
+                    <input type="text" class="activation-input" id="activation-code" placeholder="Enter activation code" maxlength="16">
+                    <button class="activate-btn" id="activate-btn">Activate Now</button>
+                    
+                    <div class="activation-link">
+                        <div class="activation-link-text">Don't have an activation code?</div>
+                        <a href="https://t.me/SparkBotChannel/3" target="_blank" class="activation-link-btn">Get it now!</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Info Page -->
+            <div class="page" id="user-page">
+                <div class="user-card">
+                    <img src="https://ui-avatars.com/api/?name=John+Doe&background=6366f1&color=fff&size=120" alt="Profile" class="profile-pic" id="profile-pic">
+                    <div class="user-name" id="user-name">John Doe</div>
+                    <div class="user-username" id="user-username">@johndoe</div>
+                    <div class="user-id" id="user-id">ID: 123456789</div>
+                </div>
+                
+                <div class="service-section">
+                    <div class="section-title">
+                        <i class="fas fa-user-circle"></i> Account Information
+                    </div>
+                    <div class="user-stats">
+                        <!-- Additional user stats can be added here -->
+                        <div style="text-align: center; padding: 15px; background: #f0f1ff; border-radius: var(--radius);">
+                            <div style="font-size: 14px; color: var(--gray); margin-bottom: 5px;">Account Status</div>
+                            <div style="font-weight: 600; color: var(--secondary);">Premium Activated</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Services Page -->
+            <div class="page" id="services-page">
+                <!-- Timer -->
+                <div class="service-section">
+                    <div class="section-title">
+                        <i class="fas fa-stopwatch"></i> Timer
+                    </div>
+                    <div class="timer-display" id="timer-display">00:00:00</div>
+                    <div class="timer-controls">
+                        <button class="timer-btn timer-start" id="timer-start">Start</button>
+                        <button class="timer-btn timer-stop" id="timer-stop">Stop</button>
+                        <button class="timer-btn timer-reset" id="timer-reset">Reset</button>
+                    </div>
+                </div>
+
+                <!-- Wheel of Fortune -->
+                <div class="service-section">
+                    <div class="section-title">
+                        <i class="fas fa-dharmachakra"></i> Wheel of Fortune
+                    </div>
+                    <textarea class="wheel-input" id="wheel-input" placeholder="Enter participant names, each on a new line">
+Alice
+Bob
+Charlie
+David
+Eve
+Frank
+Grace
+Henry</textarea>
+                    <div class="wheel-controls">
+                        <select class="wheel-winner-count" id="winner-count">
+                            <option value="1">1 Winner</option>
+                            <option value="2">2 Winners</option>
+                            <option value="3">3 Winners</option>
+                            <option value="5">5 Winners</option>
+                        </select>
+                        <button class="spin-btn" id="spin-btn">Spin the Wheel</button>
+                    </div>
+                    <div class="winners-container" id="winners-container"></div>
+                </div>
+
+                <!-- Crypto Search -->
+                <div class="service-section">
+                    <div class="section-title">
+                        <i class="fas fa-coins"></i> Cryptocurrency Search
+                    </div>
+                    <div class="crypto-search">
+                        <input type="text" class="crypto-input" id="crypto-input" placeholder="Enter cryptocurrency name (e.g., bitcoin)">
+                        <button class="spin-btn" id="crypto-search-btn">Search</button>
+                    </div>
+                    <div class="crypto-result" id="crypto-result">
+                        <div class="crypto-name" id="crypto-name">Bitcoin</div>
+                        <div class="crypto-price" id="crypto-price">$45,231.50</div>
+                        <div class="crypto-change positive" id="crypto-change">+2.5%</div>
+                        <div class="crypto-stats">
+                            <div class="crypto-stat">
+                                <div class="crypto-stat-label">Market Cap</div>
+                                <div class="crypto-stat-value" id="crypto-market-cap">$850B</div>
+                            </div>
+                            <div class="crypto-stat">
+                                <div class="crypto-stat-label">24h Volume</div>
+                                <div class="crypto-stat-value" id="crypto-volume">$32B</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QR Code Generator -->
+                <div class="service-section">
+                    <div class="section-title">
+                        <i class="fas fa-qrcode"></i> URL to QR Code
+                    </div>
+                    <div class="qr-container">
+                        <input type="text" class="qr-input" id="qr-input" placeholder="Enter URL (e.g., https://example.com)" value="https://t.me/SparkBotChannel">
+                        <button class="spin-btn" id="generate-qr-btn">Generate QR Code</button>
+                        <div class="qr-result" id="qr-result">
+                            <div class="qr-code" id="qr-code">
+                                <div class="qr-placeholder">QR Code will appear here</div>
+                            </div>
+                            <button class="spin-btn" id="download-qr-btn">Download QR Code</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calculator -->
+                <div class="service-section">
+                    <div class="section-title">
+                        <i class="fas fa-calculator"></i> Advanced Calculator
+                    </div>
+                    <div class="calculator">
+                        <div class="calc-display" id="calc-display">0</div>
+                        <div class="calc-buttons">
+                            <button class="calc-btn" data-calc="clear">C</button>
+                            <button class="calc-btn" data-calc="backspace">⌫</button>
+                            <button class="calc-btn operator" data-calc="/">/</button>
+                            <button class="calc-btn operator" data-calc="*">×</button>
+                            <button class="calc-btn" data-calc="7">7</button>
+                            <button class="calc-btn" data-calc="8">8</button>
+                            <button class="calc-btn" data-calc="9">9</button>
+                            <button class="calc-btn operator" data-calc="-">-</button>
+                            <button class="calc-btn" data-calc="4">4</button>
+                            <button class="calc-btn" data-calc="5">5</button>
+                            <button class="calc-btn" data-calc="6">6</button>
+                            <button class="calc-btn operator" data-calc="+">+</button>
+                            <button class="calc-btn" data-calc="1">1</button>
+                            <button class="calc-btn" data-calc="2">2</button>
+                            <button class="calc-btn" data-calc="3">3</button>
+                            <button class="calc-btn equal" data-calc="=" rowspan="2">=</button>
+                            <button class="calc-btn" data-calc="0" colspan="2">0</button>
+                            <button class="calc-btn" data-calc=".">.</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Password Generator -->
+                <div class="service-section">
+                    <div class="section-title">
+                        <i class="fas fa-key"></i> Strong Password Generator
+                    </div>
+                    <div class="password-result" id="password-result"></div>
+                    <div class="password-options">
+                        <div class="password-option">
+                            <input type="checkbox" id="password-length-12" checked>
+                            <label for="password-length-12">12 characters</label>
+                        </div>
+                        <div class="password-option">
+                            <input type="checkbox" id="password-length-16">
+                            <label for="password-length-16">16 characters</label>
+                        </div>
+                        <div class="password-option">
+                            <input type="checkbox" id="password-letters" checked>
+                            <label for="password-letters">Include letters</label>
+                        </div>
+                        <div class="password-option">
+                            <input type="checkbox" id="password-numbers" checked>
+                            <label for="password-numbers">Include numbers</label>
+                        </div>
+                        <div class="password-option">
+                            <input type="checkbox" id="password-symbols" checked>
+                            <label for="password-symbols">Include symbols</label>
+                        </div>
+                        <div class="password-option">
+                            <input type="checkbox" id="password-uppercase" checked>
+                            <label for="password-uppercase">Include uppercase</label>
+                        </div>
+                    </div>
+                    <button class="spin-btn" id="generate-password-btn">Generate Password</button>
+                </div>
+
+                <!-- Copy Empty Text -->
+                <div class="service-section">
+                    <div class="section-title">
+                        <i class="far fa-copy"></i> Copy Empty Text
+                    </div>
+                    <button class="copy-empty-btn" id="copy-empty-btn">Copy Invisible Text to Clipboard</button>
+                </div>
+
+                <!-- Translation -->
+                <div class="service-section">
+                    <div class="section-title">
+                        <i class="fas fa-language"></i> Translation
+                    </div>
+                    <div class="translation-container">
+                        <textarea class="translation-input" id="translation-input" placeholder="Enter text to translate">Hello, how are you?</textarea>
+                        <select class="wheel-winner-count" id="translation-language">
+                            <option value="es">Spanish</option>
+                            <option value="fr">French</option>
+                            <option value="de">German</option>
+                            <option value="it">Italian</option>
+                            <option value="pt">Portuguese</option>
+                            <option value="ru">Russian</option>
+                            <option value="zh">Chinese</option>
+                            <option value="ja">Japanese</option>
+                        </select>
+                        <button class="spin-btn" id="translate-btn">Translate</button>
+                        <div class="translation-result" id="translation-result"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation" id="navigation" style="display: none;">
+            <button class="nav-btn active" data-page="user-page">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </button>
+            <button class="nav-btn" data-page="services-page">
+                <i class="fas fa-th-large"></i>
+                <span>Services</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Notification Modal -->
+    <div class="modal-overlay" id="notification-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">Notifications</div>
+                <button class="modal-close" id="notification-close">&times;</button>
+            </div>
+            <div class="notification-list" id="notification-list">
+                <div class="notification-item">
+                    <div class="notification-title">New Feature: Wheel of Fortune</div>
+                    <div class="notification-text">We've added a new Wheel of Fortune feature for random selection of winners from a list of participants.</div>
+                    <div class="notification-date">May 15, 2023</div>
+                </div>
+                <div class="notification-item">
+                    <div class="notification-title">System Update</div>
+                    <div class="notification-text">The app has been updated with performance improvements and bug fixes.</div>
+                    <div class="notification-date">May 10, 2023</div>
+                </div>
+                <div class="notification-item">
+                    <div class="notification-title">Welcome to SparkBot</div>
+                    <div class="notification-text">Thank you for activating your account. You now have access to all premium features.</div>
+                    <div class="notification-date">May 1, 2023</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="admin-panel" style="display: none;">
+        <button class="admin-toggle" id="admin-toggle">
+            <i class="fas fa-cog"></i>
+        </button>
+        <div class="admin-modal" id="admin-modal">
+            <h3 style="margin-bottom: 20px; color: var(--dark);">Admin Panel</h3>
+            
+            <div style="margin-bottom: 25px;">
+                <div style="font-weight: 600; margin-bottom: 10px;">Send Notification</div>
+                <input type="text" class="admin-input" id="notification-title" placeholder="Notification Title">
+                <textarea class="admin-input" id="notification-text" placeholder="Notification Message" rows="3"></textarea>
+                <button class="admin-btn" id="send-notification-btn">Send to All Users</button>
+            </div>
+            
+            <div style="margin-bottom: 25px;">
+                <div style="font-weight: 600; margin-bottom: 10px;">Generate Activation Code</div>
+                <button class="admin-btn" id="generate-code-btn">Generate New Code</button>
+                <div class="generated-code" id="generated-code"></div>
+            </div>
+            
+            <div>
+                <div style="font-weight: 600; margin-bottom: 10px;">Admin Tools</div>
+                <button class="admin-btn" style="background: var(--danger); margin-bottom: 10px;" id="reset-app-btn">Reset App Demo</button>
+                <div style="font-size: 12px; color: var(--gray); text-align: center;">Admin ID: 7812317222</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // App State
+        const state = {
+            isActivated: false,
+            timerInterval: null,
+            timerSeconds: 0,
+            activationCodes: new Set(['SPARK-2023-TRIAL', 'PREMIUM-ACCESS-2023', 'DEMO-CODE-1234']), // Trial codes
+            userData: {
+                name: "John Doe",
+                username: "@johndoe",
+                id: "123456789",
+                profilePic: "https://ui-avatars.com/api/?name=John+Doe&background=6366f1&color=fff&size=120"
+            }
+        };
+
+        // DOM Elements
+        const activationPage = document.getElementById('activation-page');
+        const userPage = document.getElementById('user-page');
+        const servicesPage = document.getElementById('services-page');
+        const navigation = document.getElementById('navigation');
+        const activationCodeInput = document.getElementById('activation-code');
+        const activateBtn = document.getElementById('activate-btn');
+        const activationError = document.getElementById('activation-error');
+        const activationSuccess = document.getElementById('activation-success');
+        const notificationBtn = document.getElementById('notification-btn');
+        const notificationModal = document.getElementById('notification-modal');
+        const notificationClose = document.getElementById('notification-close');
+        const adminPanel = document.getElementById('admin-panel');
+        const adminToggle = document.getElementById('admin-toggle');
+        const adminModal = document.getElementById('admin-modal');
+        const generateCodeBtn = document.getElementById('generate-code-btn');
+        const generatedCode = document.getElementById('generated-code');
+        const resetAppBtn = document.getElementById('reset-app-btn');
+        const sendNotificationBtn = document.getElementById('send-notification-btn');
+        const notificationTitle = document.getElementById('notification-title');
+        const notificationText = document.getElementById('notification-text');
+
+        // Initialize the app
+        function initApp() {
+            // Check if already activated (for demo purposes)
+            const isActivated = localStorage.getItem('sparkbot-activated');
+            if (isActivated === 'true') {
+                state.isActivated = true;
+                showMainApp();
+            }
+            
+            // Check if admin
+            const isAdmin = localStorage.getItem('sparkbot-admin');
+            if (isAdmin === 'true') {
+                adminPanel.style.display = 'block';
+            }
+            
+            // Set up event listeners
+            setupEventListeners();
+            setupServices();
+        }
+
+        // Set up event listeners
+        function setupEventListeners() {
+            // Activation
+            activateBtn.addEventListener('click', handleActivation);
+            activationCodeInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') handleActivation();
+            });
+            
+            // Navigation
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const pageId = e.currentTarget.getAttribute('data-page');
+                    switchPage(pageId);
+                    
+                    // Update active nav button
+                    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                    e.currentTarget.classList.add('active');
+                });
+            });
+            
+            // Notifications
+            notificationBtn.addEventListener('click', () => {
+                notificationModal.style.display = 'flex';
+            });
+            
+            notificationClose.addEventListener('click', () => {
+                notificationModal.style.display = 'none';
+            });
+            
+            notificationModal.addEventListener('click', (e) => {
+                if (e.target === notificationModal) {
+                    notificationModal.style.display = 'none';
+                }
+            });
+            
+            // Admin panel
+            adminToggle.addEventListener('click', () => {
+                adminModal.style.display = adminModal.style.display === 'block' ? 'none' : 'block';
+            });
+            
+            generateCodeBtn.addEventListener('click', generateActivationCode);
+            resetAppBtn.addEventListener('click', resetAppDemo);
+            sendNotificationBtn.addEventListener('click', sendNotification);
+            
+            // Close admin modal when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!adminPanel.contains(e.target) && adminModal.style.display === 'block') {
+                    adminModal.style.display = 'none';
+                }
+            });
+        }
+
+        // Set up service functionality
+        function setupServices() {
+            setupTimer();
+            setupWheelOfFortune();
+            setupCryptoSearch();
+            setupQRGenerator();
+            setupCalculator();
+            setupPasswordGenerator();
+            setupCopyEmptyText();
+            setupTranslation();
+        }
+
+        // Handle activation
+        function handleActivation() {
+            const code = activationCodeInput.value.trim().toUpperCase();
+            
+            if (!code) {
+                showError('Please enter an activation code');
+                return;
+            }
+            
+            if (state.activationCodes.has(code) || code === 'SPARK-TRIAL-2023') {
+                // Successful activation
+                state.isActivated = true;
+                localStorage.setItem('sparkbot-activated', 'true');
+                showSuccess();
+                
+                // Auto-redirect after 1.5 seconds
+                setTimeout(() => {
+                    showMainApp();
+                }, 1500);
+            } else {
+                showError('Invalid activation code. Please try again.');
+            }
+        }
+
+        // Show error message
+        function showError(message) {
+            activationError.textContent = message;
+            activationError.style.display = 'block';
+            activationSuccess.style.display = 'none';
+            
+            // Auto-hide after 3 seconds
+            setTimeout(() => {
+                activationError.style.display = 'none';
+            }, 3000);
+        }
+
+        // Show success message
+        function showSuccess() {
+            activationError.style.display = 'none';
+            activationSuccess.style.display = 'block';
+        }
+
+        // Show main app after activation
+        function showMainApp() {
+            activationPage.classList.remove('active');
+            userPage.classList.add('active');
+            navigation.style.display = 'flex';
+            
+            // Update user info
+            document.getElementById('profile-pic').src = state.userData.profilePic;
+            document.getElementById('user-name').textContent = state.userData.name;
+            document.getElementById('user-username').textContent = state.userData.username;
+            document.getElementById('user-id').textContent = `ID: ${state.userData.id}`;
+        }
+
+        // Switch between pages
+        function switchPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // Timer functionality
+        function setupTimer() {
+            const timerDisplay = document.getElementById('timer-display');
+            const startBtn = document.getElementById('timer-start');
+            const stopBtn = document.getElementById('timer-stop');
+            const resetBtn = document.getElementById('timer-reset');
+            
+            startBtn.addEventListener('click', () => {
+                if (state.timerInterval) clearInterval(state.timerInterval);
+                
+                state.timerInterval = setInterval(() => {
+                    state.timerSeconds++;
+                    updateTimerDisplay();
+                }, 1000);
+                
+                startBtn.disabled = true;
+                stopBtn.disabled = false;
+            });
+            
+            stopBtn.addEventListener('click', () => {
+                if (state.timerInterval) {
+                    clearInterval(state.timerInterval);
+                    state.timerInterval = null;
+                }
+                
+                startBtn.disabled = false;
+                stopBtn.disabled = true;
+            });
+            
+            resetBtn.addEventListener('click', () => {
+                if (state.timerInterval) {
+                    clearInterval(state.timerInterval);
+                    state.timerInterval = null;
+                }
+                
+                state.timerSeconds = 0;
+                updateTimerDisplay();
+                
+                startBtn.disabled = false;
+                stopBtn.disabled = true;
+            });
+            
+            function updateTimerDisplay() {
+                const hours = Math.floor(state.timerSeconds / 3600);
+                const minutes = Math.floor((state.timerSeconds % 3600) / 60);
+                const seconds = state.timerSeconds % 60;
+                
+                timerDisplay.textContent = 
+                    `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }
+            
+            // Initialize timer display
+            updateTimerDisplay();
+            stopBtn.disabled = true;
+        }
+
+        // Wheel of Fortune functionality
+        function setupWheelOfFortune() {
+            const spinBtn = document.getElementById('spin-btn');
+            const wheelInput = document.getElementById('wheel-input');
+            const winnerCount = document.getElementById('winner-count');
+            const winnersContainer = document.getElementById('winners-container');
+            
+            spinBtn.addEventListener('click', () => {
+                const participants = wheelInput.value.trim().split('\n').filter(name => name.trim() !== '');
+                
+                if (participants.length === 0) {
+                    alert('Please enter at least one participant name');
+                    return;
+                }
+                
+                const numWinners = parseInt(winnerCount.value);
+                
+                if (numWinners > participants.length) {
+                    alert('Number of winners cannot exceed number of participants');
+                    return;
+                }
+                
+                // Clear previous winners
+                winnersContainer.innerHTML = '';
+                
+                // Select random winners
+                const shuffled = [...participants].sort(() => 0.5 - Math.random());
+                const winners = shuffled.slice(0, numWinners);
+                
+                // Display winners with animation
+                winners.forEach((winner, index) => {
+                    setTimeout(() => {
+                        const winnerCard = document.createElement('div');
+                        winnerCard.className = 'winner-card';
+                        winnerCard.textContent = winner;
+                        winnersContainer.appendChild(winnerCard);
+                        
+                        // Add special effect for first winner
+                        if (index === 0) {
+                            winnerCard.style.background = 'linear-gradient(135deg, var(--warning), #f97316)';
+                            winnerCard.innerHTML = `<i class="fas fa-crown" style="margin-right: 8px;"></i>${winner}`;
+                        }
+                    }, index * 300);
+                });
+            });
+        }
+
+        // Crypto search functionality
+        function setupCryptoSearch() {
+            const searchBtn = document.getElementById('crypto-search-btn');
+            const cryptoInput = document.getElementById('crypto-input');
+            const cryptoResult = document.getElementById('crypto-result');
+            
+            searchBtn.addEventListener('click', async () => {
+                const coin = cryptoInput.value.trim().toLowerCase();
+                
+                if (!coin) {
+                    alert('Please enter a cryptocurrency name');
+                    return;
+                }
+                
+                // For demo purposes, we'll use mock data
+                // In a real app, you would call the CoinGecko API
+                const mockData = {
+                    bitcoin: {
+                        name: 'Bitcoin',
+                        price: '$45,231.50',
+                        change: '+2.5%',
+                        changeClass: 'positive',
+                        marketCap: '$850B',
+                        volume: '$32B'
+                    },
+                    ethereum: {
+                        name: 'Ethereum',
+                        price: '$3,215.75',
+                        change: '+1.8%',
+                        changeClass: 'positive',
+                        marketCap: '$385B',
+                        volume: '$18B'
+                    },
+                    solana: {
+                        name: 'Solana',
+                        price: '$102.40',
+                        change: '-0.5%',
+                        changeClass: 'negative',
+                        marketCap: '$44B',
+                        volume: '$2.5B'
+                    }
+                };
+                
+                // Simulate API call delay
+                searchBtn.disabled = true;
+                searchBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Searching...';
+                
+                setTimeout(() => {
+                    const data = mockData[coin] || mockData.bitcoin;
+                    
+                    document.getElementById('crypto-name').textContent = data.name;
+                    document.getElementById('crypto-price').textContent = data.price;
+                    document.getElementById('crypto-change').textContent = data.change;
+                    document.getElementById('crypto-change').className = `crypto-change ${data.changeClass}`;
+                    document.getElementById('crypto-market-cap').textContent = data.marketCap;
+                    document.getElementById('crypto-volume').textContent = data.volume;
+                    
+                    cryptoResult.style.display = 'block';
+                    
+                    searchBtn.disabled = false;
+                    searchBtn.innerHTML = 'Search';
+                    
+                    // If coin not found, show a message
+                    if (!mockData[coin]) {
+                        document.getElementById('crypto-name').textContent = `"${coin}" not found, showing Bitcoin instead`;
+                    }
+                }, 800);
+            });
+            
+            // Add example on click
+            cryptoInput.addEventListener('click', function() {
+                if (this.value === '') {
+                    this.value = 'bitcoin';
+                }
+            });
+        }
+
+        // QR Code generator functionality
+        function setupQRGenerator() {
+            const generateBtn = document.getElementById('generate-qr-btn');
+            const qrInput = document.getElementById('qr-input');
+            const qrResult = document.getElementById('qr-result');
+            const qrCode = document.getElementById('qr-code');
+            const downloadBtn = document.getElementById('download-qr-btn');
+            
+            generateBtn.addEventListener('click', () => {
+                const url = qrInput.value.trim();
+                
+                if (!url) {
+                    alert('Please enter a URL');
+                    return;
+                }
+                
+                // For demo, we'll create a simple QR code representation
+                // In a real app, you would use a QR code library or API
+                qrCode.innerHTML = `
+                    <div style="text-align: center;">
+                        <div style="font-size: 40px; margin-bottom: 10px;">🔳</div>
+                        <div style="font-size: 12px; color: var(--gray);">QR Code for:</div>
+                        <div style="font-size: 12px; word-break: break-all; max-width: 180px;">${url}</div>
+                    </div>
+                `;
+                
+                qrResult.style.display = 'flex';
+            });
+            
+            downloadBtn.addEventListener('click', () => {
+                alert('In a real app, this would download the QR code image. For demo purposes, we\'re showing this message.');
+            });
+        }
+
+        // Calculator functionality
+        function setupCalculator() {
+            const calcDisplay = document.getElementById('calc-display');
+            let currentInput = '0';
+            let previousInput = '';
+            let operation = null;
+            let resetScreen = false;
+            
+            document.querySelectorAll('.calc-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    const value = button.getAttribute('data-calc');
+                    
+                    if ('0123456789.'.includes(value)) {
+                        appendNumber(value);
+                    } else if ('+-*/'.includes(value)) {
+                        setOperation(value);
+                    } else if (value === '=') {
+                        calculate();
+                    } else if (value === 'clear') {
+                        clearCalculator();
+                    } else if (value === 'backspace') {
+                        backspace();
+                    }
+                    
+                    updateDisplay();
+                });
+            });
+            
+            function appendNumber(num) {
+                if (currentInput === '0' || resetScreen) {
+                    currentInput = num;
+                    resetScreen = false;
+                } else {
+                    currentInput += num;
+                }
+            }
+            
+            function setOperation(op) {
+                if (operation !== null) calculate();
+                previousInput = currentInput;
+                operation = op;
+                resetScreen = true;
+            }
+            
+            function calculate() {
+                let computation;
+                const prev = parseFloat(previousInput);
+                const current = parseFloat(currentInput);
+                
+                if (isNaN(prev) || isNaN(current)) return;
+                
+                switch (operation) {
+                    case '+':
+                        computation = prev + current;
+                        break;
+                    case '-':
+                        computation = prev - current;
+                        break;
+                    case '*':
+                        computation = prev * current;
+                        break;
+                    case '/':
+                        computation = prev / current;
+                        break;
+                    default:
+                        return;
+                }
+                
+                currentInput = computation.toString();
+                operation = null;
+                previousInput = '';
+            }
+            
+            function clearCalculator() {
+                currentInput = '0';
+                previousInput = '';
+                operation = null;
+            }
+            
+            function backspace() {
+                if (currentInput.length > 1) {
+                    currentInput = currentInput.slice(0, -1);
+                } else {
+                    currentInput = '0';
+                }
+            }
+            
+            function updateDisplay() {
+                calcDisplay.textContent = currentInput;
+            }
+            
+            // Initialize display
+            updateDisplay();
+        }
+
+        // Password generator functionality
+        function setupPasswordGenerator() {
+            const generateBtn = document.getElementById('generate-password-btn');
+            const passwordResult = document.getElementById('password-result');
+            
+            generateBtn.addEventListener('click', () => {
+                const length = document.getElementById('password-length-16').checked ? 16 : 12;
+                const includeLetters = document.getElementById('password-letters').checked;
+                const includeNumbers = document.getElementById('password-numbers').checked;
+                const includeSymbols = document.getElementById('password-symbols').checked;
+                const includeUppercase = document.getElementById('password-uppercase').checked;
+                
+                if (!includeLetters && !includeNumbers && !includeSymbols) {
+                    alert('Please select at least one character type');
+                    return;
+                }
+                
+                let charset = '';
+                if (includeLetters) charset += 'abcdefghijklmnopqrstuvwxyz';
+                if (includeUppercase) charset += 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+                if (includeNumbers) charset += '0123456789';
+                if (includeSymbols) charset += '!@#$%^&*()_+-=[]{}|;:,.<>?';
+                
+                let password = '';
+                for (let i = 0; i < length; i++) {
+                    const randomIndex = Math.floor(Math.random() * charset.length);
+                    password += charset[randomIndex];
+                }
+                
+                passwordResult.textContent = password;
+                passwordResult.style.display = 'block';
+                
+                // Add copy functionality
+                passwordResult.style.cursor = 'pointer';
+                passwordResult.title = 'Click to copy';
+                passwordResult.onclick = () => {
+                    navigator.clipboard.writeText(password).then(() => {
+                        const originalText = passwordResult.textContent;
+                        passwordResult.textContent = 'Password copied to clipboard!';
+                        passwordResult.style.color = 'var(--secondary)';
+                        
+                        setTimeout(() => {
+                            passwordResult.textContent = originalText;
+                            passwordResult.style.color = '';
+                        }, 1500);
+                    });
+                };
+            });
+        }
+
+        // Copy empty text functionality
+        function setupCopyEmptyText() {
+            const copyBtn = document.getElementById('copy-empty-btn');
+            
+            copyBtn.addEventListener('click', () => {
+                // Zero-width spaces and other invisible characters
+                const emptyText = '\u200B\u200B\u200B';
+                
+                navigator.clipboard.writeText(emptyText).then(() => {
+                    const originalText = copyBtn.textContent;
+                    copyBtn.textContent = 'Invisible text copied!';
+                    copyBtn.style.background = 'var(--secondary)';
+                    
+                    setTimeout(() => {
+                        copyBtn.textContent = originalText;
+                        copyBtn.style.background = '';
+                    }, 1500);
+                });
+            });
+        }
+
+        // Translation functionality
+        function setupTranslation() {
+            const translateBtn = document.getElementById('translate-btn');
+            const translationInput = document.getElementById('translation-input');
+            const translationResult = document.getElementById('translation-result');
+            const languageSelect = document.getElementById('translation-language');
+            
+            translateBtn.addEventListener('click', async () => {
+                const text = translationInput.value.trim();
+                const language = languageSelect.value;
+                
+                if (!text) {
+                    alert('Please enter text to translate');
+                    return;
+                }
+                
+                // For demo purposes, we'll use mock translations
+                // In a real app, you would call a translation API
+                const mockTranslations = {
+                    es: { text: 'Hola, ¿cómo estás?', lang: 'Spanish' },
+                    fr: { text: 'Bonjour, comment allez-vous?', lang: 'French' },
+                    de: { text: 'Hallo, wie geht es Ihnen?', lang: 'German' },
+                    it: { text: 'Ciao, come stai?', lang: 'Italian' },
+                    pt: { text: 'Olá, como você está?', lang: 'Portuguese' },
+                    ru: { text: 'Привет, как дела?', lang: 'Russian' },
+                    zh: { text: '你好，你好吗？', lang: 'Chinese' },
+                    ja: { text: 'こんにちは、お元気ですか？', lang: 'Japanese' }
+                };
+                
+                // Simulate API call delay
+                translateBtn.disabled = true;
+                translateBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Translating...';
+                
+                setTimeout(() => {
+                    const translation = mockTranslations[language] || mockTranslations.es;
+                    
+                    translationResult.innerHTML = `
+                        <div style="margin-bottom: 10px; font-weight: 600; color: var(--primary);">${translation.lang} Translation:</div>
+                        <div>${translation.text}</div>
+                    `;
+                    
+                    translationResult.style.display = 'block';
+                    
+                    translateBtn.disabled = false;
+                    translateBtn.innerHTML = 'Translate';
+                }, 1000);
+            });
+        }
+
+        // Admin functions
+        function generateActivationCode() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let code = 'SPARK-';
+            
+            for (let i = 0; i < 10; i++) {
+                code += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            
+            state.activationCodes.add(code);
+            generatedCode.textContent = code;
+            generatedCode.style.display = 'block';
+            
+            // Auto-hide after 10 seconds
+            setTimeout(() => {
+                generatedCode.style.display = 'none';
+            }, 10000);
+        }
+
+        function resetAppDemo() {
+            if (confirm('Reset the app demo? This will clear activation and show the activation screen again.')) {
+                localStorage.removeItem('sparkbot-activated');
+                state.isActivated = false;
+                
+                // Reset UI
+                activationPage.classList.add('active');
+                userPage.classList.remove('active');
+                servicesPage.classList.remove('active');
+                navigation.style.display = 'none';
+                activationCodeInput.value = '';
+                
+                // Hide admin modal
+                adminModal.style.display = 'none';
+            }
+        }
+
+        function sendNotification() {
+            const title = notificationTitle.value.trim();
+            const text = notificationText.value.trim();
+            
+            if (!title || !text) {
+                alert('Please fill in both title and message');
+                return;
+            }
+            
+            // In a real app, this would send to all users via a backend
+            // For demo, we'll just add to the notification list
+            const notificationList = document.getElementById('notification-list');
+            const notificationItem = document.createElement('div');
+            notificationItem.className = 'notification-item';
+            notificationItem.innerHTML = `
+                <div class="notification-title">${title}</div>
+                <div class="notification-text">${text}</div>
+                <div class="notification-date">Just now</div>
+            `;
+            
+            notificationList.prepend(notificationItem);
+            
+            // Clear inputs
+            notificationTitle.value = '';
+            notificationText.value = '';
+            
+            alert('Notification sent (demo mode - in a real app this would go to all users)');
+        }
+
+        // Initialize the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
